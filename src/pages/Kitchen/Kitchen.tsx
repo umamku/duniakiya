@@ -98,16 +98,32 @@ export default function Kitchen() {
     const panX = window.innerWidth / 2;
     const panY = window.innerHeight - 150;
     
-    const panBottom = Matter.Bodies.rectangle(panX, panY, 300, 20, { isStatic: true, render: { fillStyle: '#333' } });
-    const panLeft = Matter.Bodies.rectangle(panX - 150, panY - 40, 20, 100, { isStatic: true, render: { fillStyle: '#333' } });
-    const panRight = Matter.Bodies.rectangle(panX + 150, panY - 40, 20, 100, { isStatic: true, render: { fillStyle: '#333' } });
+    const panBottom = Matter.Bodies.rectangle(panX, panY, 300, 20, { isStatic: true, render: { visible: false } });
+    const panLeft = Matter.Bodies.rectangle(panX - 150, panY - 40, 20, 100, { isStatic: true, render: { visible: false } });
+    const panRight = Matter.Bodies.rectangle(panX + 150, panY - 40, 20, 100, { isStatic: true, render: { visible: false } });
 
     const opt = { restitution: 0.5 };
     const bodies = [
-      Matter.Bodies.circle(window.innerWidth * 0.2, 50, 40, { ...opt, render: { fillStyle: INGREDIENT_COLORS.tomato }, label: 'tomato' }),
-      Matter.Bodies.circle(window.innerWidth * 0.4, 50, 35, { ...opt, render: { fillStyle: INGREDIENT_COLORS.egg }, label: 'egg' }),
-      Matter.Bodies.rectangle(window.innerWidth * 0.6, 50, 60, 60, { ...opt, render: { fillStyle: INGREDIENT_COLORS.meat }, label: 'meat' }),
-      Matter.Bodies.circle(window.innerWidth * 0.8, 50, 35, { ...opt, render: { fillStyle: INGREDIENT_COLORS.carrot }, label: 'carrot' })
+      Matter.Bodies.circle(window.innerWidth * 0.2, 50, 40, { 
+        ...opt, 
+        render: { sprite: { texture: '/assets/tomato.png', xScale: 0.65, yScale: 0.65 } }, 
+        label: 'tomato' 
+      }),
+      Matter.Bodies.circle(window.innerWidth * 0.4, 50, 35, { 
+        ...opt, 
+        render: { sprite: { texture: '/assets/egg.png', xScale: 0.6, yScale: 0.6 } }, 
+        label: 'egg' 
+      }),
+      Matter.Bodies.circle(window.innerWidth * 0.6, 50, 40, { 
+        ...opt, 
+        render: { sprite: { texture: '/assets/meat.png', xScale: 0.65, yScale: 0.65 } }, 
+        label: 'meat' 
+      }),
+      Matter.Bodies.circle(window.innerWidth * 0.8, 50, 35, { 
+        ...opt, 
+        render: { sprite: { texture: '/assets/carrot.png', xScale: 0.6, yScale: 0.6 } }, 
+        label: 'carrot' 
+      })
     ];
 
     Matter.World.add(engine.world, [ground, leftWall, rightWall, panBottom, panLeft, panRight, ...bodies]);
@@ -187,6 +203,19 @@ export default function Kitchen() {
       {level === 1 && !showTutorial && (
         <div className="pointerHandDrag" style={{ top: '100px', left: '40%' }}>👆</div>
       )}
+
+      <img 
+        src="/assets/pan.png" 
+        style={{ 
+          position: 'absolute', 
+          left: window.innerWidth / 2 - 150, 
+          top: window.innerHeight - 200, 
+          width: 300, 
+          pointerEvents: 'none',
+          zIndex: 10
+        }} 
+        alt="Pan"
+      />
 
       <div className={styles.header}>
         <div className={styles.headerLeft}>
