@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap');
+
+:root {
+  /* Vibrant Kids Palette */
+  --color-primary: #FF5A5F;    /* Soft Red */
+  --color-secondary: #00A699;  /* Teal */
+  --color-accent: #FFB400;     /* Yellow */
+  --color-success: #4CAF50;    /* Green */
+  --color-info: #00BCD4;       /* Cyan */
+  /* V2 Premium Color Palette */
+  --color-primary: #FF6B6B;
+  --color-secondary: #4ECDC4;
+  --color-accent: #FFE66D;
+  --color-success: #2ECC71;
+  --color-info: #3498DB;
+  --color-warning: #F1C40F;
+  
+  /* Dynamic Background Gradients */
+  --bg-gradient-day: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+  --bg-gradient-sunset: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+  --bg-gradient-night: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+
+  /* UI Variables */
+  --font-main: 'Nunito', 'Comic Sans MS', sans-serif;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  --glass-blur: blur(8px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-gradient-day);
+  background-size: 200% 200%;
+  animation: gradientBG 15s ease infinite;
+  color: #333;
+  overflow: hidden; /* No scrolling for kids games */
+  touch-action: none; /* Prevent pinch zoom on mobile */
+  user-select: none;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.glass-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Score Popup */
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+}
+
+.score-popup {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-accent);
+  text-shadow: 2px 2px 0 #333, -2px -2px 0 #333, 2px -2px 0 #333, -2px 2px 0 #333;
+  pointer-events: none;
+  animation: floatUp 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  z-index: 100;
+}
+
+/* Tutorial & Onboarding UI */
+.helpBtn {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-info);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.2s;
+  pointer-events: auto;
+}
+.helpBtn:hover { transform: scale(1.1); }
+
+.objectiveBanner {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #333;
+  z-index: 40;
+  text-align: center;
+  pointer-events: none;
+}
+
+@keyframes dragPointer {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  20% { transform: translate(0, 0) scale(0.9); opacity: 1; }
+  80% { transform: translate(0px, 200px) scale(0.9); opacity: 1; }
+  100% { transform: translate(0px, 200px) scale(1); opacity: 0; }
+}
+
+@keyframes clickPointer {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1); }
+  75% { transform: translateY(0) scale(0.8); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.pointerHandDrag {
+  position: absolute;
+  font-size: 3rem;
+  pointer-events: none;
+  z-index: 150;
+  animation: dragPointer 2.5s infinite;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+
+.pointerHandClick {
+  position: absolute;
+  font-size: 3rem;
+  pointer-events: none;
+  z-index: 150;
+  animation: clickPointer 1.5s infinite;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.game-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #333;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  padding: 0;
+}
