@@ -132,3 +132,33 @@
   width: 70px; height: 70px;
   top: -30px; right: 15px;
 }
+
+@media (max-width: 768px) {
+  .buildings {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    bottom: 5%;
+    height: 70%;
+  }
+  .buildingCard {
+    width: 80%;
+    height: 180px;
+    flex-direction: row;
+  }
+  .buildingIcon {
+    font-size: 4rem;
+  }
+  .buildingTitle {
+    font-size: 1.5rem;
+  }
+  .title {
+    font-size: 2.5rem;
+    top: 15%;
+  }
+  .hud {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
